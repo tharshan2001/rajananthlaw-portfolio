@@ -2,6 +2,7 @@ import "./globals.css";
 import "./fonts.css";
 
 const SITE = "https://rajananthlaw.com/";
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const OG_IMG =
   "https://images.unsplash.com/photo-1687289133469-b2a07a13b78b?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200";
 
@@ -13,7 +14,9 @@ export const metadata = {
     "immigration lawyer Toronto, refugee lawyer Scarborough, criminal defence lawyer Ontario, Law Office of Rajananth S, permanent residency, bail hearings, judicial review, PRRA",
   authors: [{ name: "Law Office of Rajananth S" }],
   alternates: { canonical: SITE },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: `${BASE}/favicon.svg` },
+  // The GitHub Pages demo is a copy; keep it out of search results.
+  ...(process.env.NEXT_PUBLIC_DEMO ? { robots: { index: false, follow: false } } : {}),
   openGraph: {
     type: "website",
     title: "Law Office of Rajananth S | Immigration, Refugee & Criminal Law — Ontario",
@@ -64,10 +67,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="preload" as="image" imageSrcSet="/img/hero-800.jpg 800w, /img/hero-1200.jpg 1200w, /img/hero-1800.jpg 1800w" imageSizes="(min-width: 768px) 54vw, 100vw" fetchPriority="high" />
-        <link rel="preload" href="/fonts/CormorantGaramond-normal-300.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/Manrope-normal-300.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/IBMPlexMono-normal-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" as="image" imageSrcSet={`${BASE}/img/hero-800.jpg 800w, ${BASE}/img/hero-1200.jpg 1200w, ${BASE}/img/hero-1800.jpg 1800w`} imageSizes="(min-width: 768px) 54vw, 100vw" fetchPriority="high" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>{children}</body>

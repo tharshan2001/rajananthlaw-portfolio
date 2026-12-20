@@ -37,9 +37,11 @@ const HOURS = "Mon – Fri · 9:00 AM – 6:00 PM";
 const CALENDLY = "https://calendly.com/law-rajananthlaw";
 const MAP_SRC = "https://www.google.com/maps?q=2020+Brimley+Rd,+Scarborough,+ON+M1S+4R7&output=embed";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 const responsive = (name, widths) => ({
-  src: `/img/${name}-${widths[widths.length - 1]}.jpg`,
-  srcSet: widths.map((w) => `/img/${name}-${w}.jpg ${w}w`).join(", "),
+  src: `${BASE}/img/${name}-${widths[widths.length - 1]}.jpg`,
+  srcSet: widths.map((w) => `${BASE}/img/${name}-${w}.jpg ${w}w`).join(", "),
 });
 const IMG_HERO = responsive("hero", [800, 1200, 1800]);
 const IMG_CITY = responsive("city", [900, 1400, 1800]);
@@ -611,7 +613,7 @@ function About() {
               <div className="img-zoom relative border border-white/10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/lawyer.jpg"
+                  src={`${BASE}/lawyer.jpg`}
                   loading="lazy"
                   decoding="async"
                   alt={`${NAME}, Barrister & Solicitor, at his Osgoode Hall Law School LL.M. graduation`}
