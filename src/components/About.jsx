@@ -27,7 +27,7 @@ export default function About() {
                   src={`${BASE}/img/lawyer.jpg`}
                   loading="lazy"
                   decoding="async"
-                  alt={`${NAME}, Barrister & Solicitor, at his Osgoode Hall Law School LL.M. graduation`}
+                  alt={`${NAME}, Barrister & Solicitor, in barrister's robes`}
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/90 to-transparent p-6">
