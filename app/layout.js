@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./fonts.css";
 
 const SITE = "https://rajananthlaw.com/";
 const OG_IMG =
@@ -63,12 +64,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="preload" as="image" imageSrcSet="/img/hero-800.jpg 800w, /img/hero-1200.jpg 1200w, /img/hero-1800.jpg 1800w" imageSizes="(min-width: 768px) 54vw, 100vw" fetchPriority="high" />
+        <link rel="preload" href="/fonts/CormorantGaramond-normal-300.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/Manrope-normal-300.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/IBMPlexMono-normal-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>{children}</body>

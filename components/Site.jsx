@@ -37,12 +37,13 @@ const HOURS = "Mon – Fri · 9:00 AM – 6:00 PM";
 const CALENDLY = "https://calendly.com/law-rajananthlaw";
 const MAP_SRC = "https://www.google.com/maps?q=2020+Brimley+Rd,+Scarborough,+ON+M1S+4R7&output=embed";
 
-const IMG_HERO =
-  "https://images.unsplash.com/photo-1687289133469-b2a07a13b78b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwxfHxsYXd5ZXIlMjBsZWdhbCUyMGZpcm0lMjBvZmZpY2V8ZW58MHx8fHwxNzg1NDg2MjgxfDA&ixlib=rb-4.1.0&q=85";
-const IMG_CITY =
-  "https://images.unsplash.com/photo-1517935706615-2717063c2225?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwxfHx0b3JvbnRvJTIwY2l0eSUyMHNreWxpbmUlMjBhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzg1NDg2MjgxfDA&ixlib=rb-4.1.0&q=85";
-const IMG_OFFICE =
-  "https://images.unsplash.com/photo-1568092806323-8ec13dfa9b92?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHw0fHxsYXd5ZXIlMjBsZWdhbCUyMGZpcm0lMjBvZmZpY2V8ZW58MHx8fHwxNzg1NDg2MjgxfDA&ixlib=rb-4.1.0&q=85";
+const responsive = (name, widths) => ({
+  src: `/img/${name}-${widths[widths.length - 1]}.jpg`,
+  srcSet: widths.map((w) => `/img/${name}-${w}.jpg ${w}w`).join(", "),
+});
+const IMG_HERO = responsive("hero", [800, 1200, 1800]);
+const IMG_CITY = responsive("city", [900, 1400, 1800]);
+const IMG_OFFICE = responsive("office", [700, 1100, 1400]);
 
 const NAV = [
   { label: "Practice Areas", href: "#practice" },
@@ -437,7 +438,7 @@ function Hero() {
       >
         <div className="relative h-full w-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={IMG_HERO} alt="Golden scales of justice" className="h-full w-full object-cover object-center opacity-70" />
+          <img {...IMG_HERO} sizes="(min-width: 768px) 54vw, 100vw" alt="Golden scales of justice" fetchPriority="high" decoding="async" className="h-full w-full object-cover object-center opacity-70" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy-dark via-navy-dark/70 to-navy-dark/10" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-transparent to-navy-dark/30" />
         </div>
@@ -530,7 +531,7 @@ function AreaCard({ area, image, large = false }) {
         {image && (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={image} alt="" className="h-full w-full object-cover" />
+            <img {...image} sizes="(min-width: 768px) 50vw, 100vw" alt="" loading="lazy" fetchPriority="low" decoding="async" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-navy/85" />
           </>
         )}
@@ -611,6 +612,8 @@ function About() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/lawyer.jpg"
+                  loading="lazy"
+                  decoding="async"
                   alt={`${NAME}, Barrister & Solicitor, at his Osgoode Hall Law School LL.M. graduation`}
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
@@ -651,7 +654,7 @@ function Approach() {
     <section id="approach" data-testid="approach">
       <div className="relative overflow-hidden bg-navy-dark py-20 text-white md:py-24">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG_CITY} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-20" />
+        <img {...IMG_CITY} sizes="100vw" alt="" aria-hidden="true" loading="lazy" fetchPriority="low" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-20" />
         <div className="absolute inset-0 bg-navy-dark/70" />
         <div className="container-x relative z-10">
           <div className="grid grid-cols-2 gap-y-12 md:grid-cols-4">
