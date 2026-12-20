@@ -20,7 +20,7 @@ import {
   Scale,
   ShieldCheck,
   X,
-} from "lucide-react";
+} from "./icons";
 
 /* ───────────────────────── content ───────────────────────── */
 
