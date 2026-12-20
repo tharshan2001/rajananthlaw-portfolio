@@ -1,7 +1,6 @@
 "use client";
 
 import { AREAS } from "@/lib/content";
-import { Contact } from "@/components/Contact";
 import { Brand } from "@/components/shared";
 import { ADDRESS_FULL, EMAIL, FIRM, HOURS, NAV, PHONE, PHONE_RAW, TAGLINE } from "@/lib/firm";
 
