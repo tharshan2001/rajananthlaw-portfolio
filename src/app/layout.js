@@ -1,9 +1,8 @@
-import "./globals.css";
-import "./fonts.css";
-import { AREAS, FAQS } from "../lib/content";
+import "@/styles/globals.css";
+import "@/styles/fonts.css";
+import { AREAS, FAQS } from "@/lib/content";
+import { SITE, BASE } from "@/lib/site";
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://rajananthlaw.com").replace(/\/?$/, "/");
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const OG_IMG =
   "https://images.unsplash.com/photo-1687289133469-b2a07a13b78b?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200";
 

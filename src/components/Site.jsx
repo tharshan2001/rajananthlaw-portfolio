@@ -22,7 +22,7 @@ import {
   X,
 } from "./icons";
 
-import { AREAS, FAQS } from "../lib/content";
+import { AREAS, FAQS } from "@/lib/content";
 
 /* ───────────────────────── content ───────────────────────── */
 
@@ -570,7 +570,7 @@ function About() {
               <div className="img-zoom relative border border-white/10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={`${BASE}/lawyer.jpg`}
+                  src={`${BASE}/img/lawyer.jpg`}
                   loading="lazy"
                   decoding="async"
                   alt={`${NAME}, Barrister & Solicitor, at his Osgoode Hall Law School LL.M. graduation`}
