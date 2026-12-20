@@ -1,12 +1,14 @@
 import "./globals.css";
 import "./fonts.css";
+import { AREAS, FAQS } from "../lib/content";
 
-const SITE = "https://rajananthlaw.com/";
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://rajananthlaw.com").replace(/\/?$/, "/");
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const OG_IMG =
   "https://images.unsplash.com/photo-1687289133469-b2a07a13b78b?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200";
 
 export const metadata = {
+  metadataBase: new URL(SITE),
   title: "Law Office of Rajananth S | Immigration, Refugee & Criminal Lawyer — Scarborough, ON",
   description:
     "Law Office of Rajananth S — Toronto & Scarborough law firm specializing in Immigration, Refugee and Criminal defence. Led by Rajananth Srisachidanandam, licensed Ontario Barrister & Solicitor. Book a free consultation.",
@@ -61,6 +63,26 @@ const jsonLd = {
     closes: "18:00",
   },
   founder: { "@type": "Person", name: "Rajananth Srisachidanandam", jobTitle: "Barrister & Solicitor" },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Practice areas",
+    itemListElement: AREAS.map((a) => ({
+      "@type": "OfferCatalog",
+      name: a.title,
+      description: a.blurb,
+      itemListElement: a.services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s } })),
+    })),
+  },
+};
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 };
 
 export default function RootLayout({ children }) {
@@ -69,6 +91,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preload" as="image" imageSrcSet={`${BASE}/img/hero-800.jpg 800w, ${BASE}/img/hero-1200.jpg 1200w, ${BASE}/img/hero-1800.jpg 1800w`} imageSizes="(min-width: 768px) 54vw, 100vw" fetchPriority="high" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       </head>
       <body>{children}</body>
     </html>
