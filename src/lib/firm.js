@@ -33,7 +33,7 @@ export const NAV = [
 
 
 export const STATS = [
-  { value: "3", label: "Master of Laws (LL.M.) degrees" },
+  { value: "3", label: "LL.M. degrees" },
   { value: "3", label: "Continents of professional experience" },
   { value: "100%", label: "Commitment to access to justice" },
   { value: "ON", label: "Licensed Barrister & Solicitor" },
@@ -48,17 +48,17 @@ export const STORY = [
   {
     num: "02",
     heading: "An International Career",
-    body: "After relocating to Colombo in the 1990s to pursue his education, he built an impressive international career spanning the Middle East and Sri Lanka — excelling in Human Resources Management and Anti-Money Laundering within the banking sector, and earning a BA (Hons) and an MBA in Human Resources.",
+    body: "After relocating to Colombo in the 1990s to pursue his education, he built an impressive international career spanning the Middle East and Sri Lanka — excelling in Human Resources Management and Anti-Money Laundering within the banking sector, and earning a BA (Hons) and an MBA, both in Human Resources.",
   },
   {
     num: "03",
     heading: "A Return to Law",
-    body: "Driven by a desire to transition into high-level advocacy, Rajananth returned to law school in 2019, earning an LLB (Hons) from the University of London. In 2022, he migrated to Canada as a skilled professional and Permanent Resident, immediately embarking on the rigorous path to Canadian legal accreditation.",
+    body: "Driven by a desire to transition into high-level advocacy, Rajananth returned to the study of law in 2019, earning an LLB (Hons) from the University of London. In 2022, he migrated to Canada as a skilled professional and Permanent Resident, immediately embarking on the rigorous path to Canadian legal accreditation.",
   },
   {
     num: "04",
     heading: "Called to the Bar",
-    body: "He furthered his specialization with three Master of Laws (LL.M.) degrees from Osgoode Hall Law School at York University, ultimately passing the Ontario Bar to become a licensed Barrister & Solicitor. Today he leverages his unique global background to serve the public in cases demanding a fierce commitment to human rights.",
+    body: "He deepened his expertise with three LL.M. degrees from Osgoode Hall Law School at York University. He then completed Ontario's licensing process and was called to the bar as a Barrister & Solicitor. Today he draws on his global background to serve the public in cases that demand a fierce commitment to human rights.",
   },
 ];
 

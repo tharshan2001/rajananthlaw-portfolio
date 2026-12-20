@@ -1,0 +1,43 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: vps-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build static export
+        run: npm ci && npm run build
+        env:
+          NEXT_OUTPUT: export
+          NEXT_PUBLIC_SITE_URL: https://rajananthlaw.com
+
+      - name: Upload site to VPS
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+          REL="/opt/ebee-core/rajananthlaw/releases/$(date +%Y%m%d%H%M%S)"
+          ssh -i ~/.ssh/id_deploy "${VPS_USER}@${VPS_HOST}" "mkdir -p '$REL' '/opt/ebee-core/rajananthlaw/dist'"
+          tar -C out -czf - . | ssh -i ~/.ssh/id_deploy "${VPS_USER}@${VPS_HOST}" "tar -C '$REL' -xzf -"
+          ssh -i ~/.ssh/id_deploy "${VPS_USER}@${VPS_HOST}" "ln -sfn '$REL' /opt/ebee-core/rajananthlaw/current && mkdir -p /opt/ebee-core/rajananthlaw/dist && rm -rf /opt/ebee-core/rajananthlaw/dist/* && cp -a '$REL'/. /opt/ebee-core/rajananthlaw/dist/ && docker cp /opt/ebee-core/rajananthlaw/dist/. ebee-core-nginx-1:/usr/share/nginx/rajananthlaw/ && docker exec ebee-core-nginx-1 nginx -s reload && ls -1dt /opt/ebee-core/rajananthlaw/releases/* 2>/dev/null | tail -n +4 | xargs -r rm -rf && echo DEPLOYED:$REL"
