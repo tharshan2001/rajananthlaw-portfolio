@@ -31,7 +31,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Rajananth Law | Immigration, Refugee & Criminal Law",
     description: "A fierce commitment to human rights and expanded access to justice.",
-    images: [],
+    images: [OG_IMG],
   },
 };
 
